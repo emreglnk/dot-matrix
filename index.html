@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Designer - DotMatrix Icon Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e0e0e0;
+            --secondary: #888;
+            --bg: #0a0a0a;
+            --bg-card: #111;
+            --bg-input: #1a1a1a;
+            --border: #333;
+            --accent: #4a9eff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--bg);
+            color: var(--primary);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'VT323', monospace;
+            letter-spacing: 1px;
+            font-weight: normal;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--secondary);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Info Section */
+        .info-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .info-content h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        
+        .info-content h3 {
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .info-content p {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            color: var(--secondary);
+        }
+        
+        .feature-list li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        
+        .protocol-info {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            background: var(--bg-input);
+            padding: 15px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .link-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .link-buttons .btn {
+            text-decoration: none;
+        }
+        
+        .version-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        /* Designer Section */
+        .designer-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+        }
+        
+        .canvas-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+        }
+        
+        #pixel-canvas {
+            cursor: crosshair;
+            image-rendering: pixelated;
+            display: block;
+        }
+        
+        .canvas-controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .settings-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+        }
+        
+        .setting-group {
+            margin-bottom: 20px;
+        }
+        
+        .setting-group label {
+            display: block;
+            color: var(--secondary);
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .setting-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--primary);
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        
+        .btn:hover {
+            background: var(--border);
+        }
+        
+        .btn.active, .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.8;
+        }
+        
+        .btn-danger {
+            border-color: #ff4444;
+            color: #ff4444;
+        }
+        
+        .btn-danger:hover {
+            background: #ff4444;
+            color: #000;
+        }
+        
+        /* Input */
+        input[type="color"] {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            cursor: pointer;
+            padding: 2px;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--primary);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        /* Output Section */
+        .output-section {
+            margin-top: 20px;
+        }
+        
+        .code-output {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 15px;
+            font-size: 13px;
+            word-break: break-all;
+            margin-top: 10px;
+            width: 100%;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--primary);
+            outline: none;
+        }
+        
+        .code-output:focus {
+            border-color: var(--accent);
+        }
+        
+        /* Preview */
+        .preview-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+        
+        .preview-item {
+            text-align: center;
+        }
+        
+        .preview-item span {
+            display: block;
+            font-size: 11px;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+        
+        /* Image Upload */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent);
+            background: rgba(74, 158, 255, 0.05);
+        }
+        
+        .upload-zone p {
+            color: var(--secondary);
+            margin: 10px 0;
+        }
+        
+        .upload-zone .hint {
+            font-size: 12px;
+        }
+        
+        #image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            display: none;
+            margin: 20px auto;
+            border: 1px solid var(--border);
+        }
+        
+        /* Converter Options */
+        .converter-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .slider-group input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent);
+        }
+        
+        .slider-value {
+            min-width: 40px;
+            text-align: right;
+            color: var(--secondary);
+        }
+        
+        /* Icons Gallery */
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+        
+        .icon-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .icon-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .icon-card .label {
+            display: block;
+            font-size: 11px;
+            color: var(--secondary);
+            margin-top: 8px;
+        }
+        
+        /* Pattern Display */
+        .pattern-display {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            line-height: 1;
+            white-space: pre;
+            background: var(--bg-input);
+            padding: 10px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        
+        /* Usage Example */
+        .usage-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .usage-box h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .usage-box code {
+            display: block;
+            background: var(--bg-input);
+            padding: 15px;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        /* LLM Prompt */
+        .prompt-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+        }
+        
+        .prompt-box h3 {
+            margin-bottom: 15px;
+        }
+        
+        .prompt-text {
+            background: var(--bg-input);
+            padding: 15px;
+            font-size: 12px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: #000;
+            padding: 12px 24px;
+            font-size: 14px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .designer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1>
+            <dot-matrix id="logo-icon" color="#e0e0e0" size="48px"></dot-matrix>
+            Dot Matrix
+        </h1>
+        <p class="subtitle">Pixel Art Icon Creator & Converter</p>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="info">Info</button>
+            <button class="tab" data-tab="designer">Designer</button>
+            <button class="tab" data-tab="converter">Image → Matrix</button>
+            <button class="tab" data-tab="gallery">Gallery</button>
+            <button class="tab" data-tab="llm">LLM Prompt</button>
+        </div>
+        
+        <!-- Info Tab -->
+        <div id="info" class="tab-content active">
+            <div class="info-content">
+                <h2>What is DotMatrix?</h2>
+                <p>
+                    DotMatrix is a lightweight ES6 Web Component for rendering pixel art icons from compact Base64 encoded data.
+                    Perfect for retro-style UIs, games, or anywhere you need crisp, scalable pixel icons.
+                </p>
+                
+                <h3>Features</h3>
+                <ul class="feature-list">
+                    <li>Multi-size grids: 8x8, 16x16, 24x24, 32x32</li>
+                    <li>Three pixel shapes: Square, Circle, Diamond</li>
+                    <li>Auto-centering: Odd-sized patterns center perfectly</li>
+                    <li>Smart caching for performance</li>
+                    <li>Shadow DOM for CSS isolation</li>
+                    <li>Image to matrix converter</li>
+                    <li>Zero dependencies</li>
+                </ul>
+                
+                <h3>Quick Start</h3>
+                <div class="usage-box">
+                    <code>&lt;script type="module" src="DotMatrix.js"&gt;&lt;/script&gt;</code>
+                    <br><br>
+                    <code>&lt;dot-matrix d="BQk=" color="#e0e0e0" size="24px"&gt;&lt;/dot-matrix&gt;</code>
+                </div>
+                
+                <h3>Protocol</h3>
+                <p class="protocol-info">
+                    [1 byte header] + [N bytes bitmap]<br>
+                    Header: bits 0-1 = Shape, bits 2-3 = Grid size, bits 4-7 = Version
+                </p>
+                
+                <h3>Links</h3>
+                <div class="link-buttons">
+                    <a href="https://github.com/emreglnk/dot-matrix" target="_blank" class="btn">GitHub Repository</a>
+                    <a href="https://github.com/emreglnk/dot-matrix/blob/main/README.md" target="_blank" class="btn">Documentation</a>
+                </div>
+                
+                <p class="version-info">v0.0.1</p>
+            </div>
+        </div>
+        
+        <!-- Designer Tab -->
+        <div id="designer" class="tab-content">
+            <div class="designer-grid">
+                <div class="canvas-container">
+                    <canvas id="pixel-canvas" width="256" height="256"></canvas>
+                    <div class="canvas-controls">
+                        <button class="btn btn-danger" id="btn-clear">Clear</button>
+                        <button class="btn" id="btn-invert">Invert</button>
+                        <button class="btn" id="btn-fill">Fill</button>
+                        <input type="color" id="preview-color" value="#e0e0e0" title="Preview Color">
+                    </div>
+                </div>
+                
+                <div class="settings-panel">
+                    <div class="setting-group">
+                        <label>Grid Size</label>
+                        <div class="setting-row">
+                            <button class="btn" data-grid="8">8×8</button>
+                            <button class="btn active" data-grid="16">16×16</button>
+                            <button class="btn" data-grid="24">24×24</button>
+                            <button class="btn" data-grid="32">32×32</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>Pixel Shape</label>
+                        <div class="setting-row">
+                            <button class="btn" data-shape="0">Square</button>
+                            <button class="btn active" data-shape="1">Circle</button>
+                            <button class="btn" data-shape="2">Diamond</button>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>Tools</label>
+                        <div class="setting-row">
+                            <button class="btn active" data-tool="draw">Draw</button>
+                            <button class="btn" data-tool="erase">Erase</button>
+                        </div>
+                    </div>
+                    
+                    <div class="output-section">
+                        <label>Matrix Code</label>
+                        <input type="text" class="code-output" id="output-code" placeholder="Draw something or paste code...">
+                    </div>
+                    
+                    <div class="preview-container">
+                        <div class="preview-item">
+                            <dot-matrix id="preview-16" size="16px"></dot-matrix>
+                            <span>16px</span>
+                        </div>
+                        <div class="preview-item">
+                            <dot-matrix id="preview-24" size="24px"></dot-matrix>
+                            <span>24px</span>
+                        </div>
+                        <div class="preview-item">
+                            <dot-matrix id="preview-32" size="32px"></dot-matrix>
+                            <span>32px</span>
+                        </div>
+                        <div class="preview-item">
+                            <dot-matrix id="preview-48" size="48px"></dot-matrix>
+                            <span>48px</span>
+                        </div>
+                        <div class="preview-item">
+                            <dot-matrix id="preview-64" size="64px"></dot-matrix>
+                            <span>64px</span>
+                        </div>
+                    </div>
+                    
+                    <div class="usage-box">
+                        <h3>Usage</h3>
+                        <code id="usage-code">&lt;dot-matrix d="..." color="#e0e0e0" size="24px"&gt;&lt;/dot-matrix&gt;</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Converter Tab -->
+        <div id="converter" class="tab-content">
+            <div class="upload-zone" id="upload-zone">
+                <dot-matrix id="upload-icon" color="#888" size="48px"></dot-matrix>
+                <p>Drop image here or click to select</p>
+                <p class="hint">Supports: PNG, JPG, GIF, WebP • Also: Ctrl+V to paste</p>
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+            </div>
+            
+            <img id="image-preview" alt="Preview">
+            
+            <div class="converter-options">
+                <div class="setting-group">
+                    <label>Output Grid Size</label>
+                    <div class="setting-row">
+                        <button class="btn" data-convert-grid="8">8×8</button>
+                        <button class="btn active" data-convert-grid="16">16×16</button>
+                        <button class="btn" data-convert-grid="24">24×24</button>
+                        <button class="btn" data-convert-grid="32">32×32</button>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <label>Threshold: <span id="threshold-value">128</span></label>
+                    <div class="slider-group">
+                        <span>Dark</span>
+                        <input type="range" id="threshold-slider" min="0" max="255" value="128">
+                        <span>Light</span>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <label>Options</label>
+                    <div class="setting-row">
+                        <button class="btn" id="btn-invert-convert">Invert</button>
+                        <button class="btn btn-primary" id="btn-convert" disabled>Convert</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="output-section" id="convert-output" style="display: none;">
+                <label>Generated Matrix Code (click to copy)</label>
+                <div class="code-output selectable" id="convert-code"></div>
+                
+                <div class="preview-container">
+                    <div class="preview-item">
+                        <dot-matrix id="convert-preview" size="96px" color="#e0e0e0"></dot-matrix>
+                        <span>Preview</span>
+                    </div>
+                </div>
+                
+                <label style="margin-top: 20px; display: block;">Pattern</label>
+                <div class="pattern-display" id="convert-pattern"></div>
+            </div>
+        </div>
+        
+        <!-- Gallery Tab -->
+        <div id="gallery" class="tab-content">
+            <p style="color: var(--secondary); margin-bottom: 20px;">Click any icon to copy its code</p>
+            <div class="icons-grid" id="icons-gallery"></div>
+        </div>
+        
+        <!-- LLM Tab -->
+        <div id="llm" class="tab-content">
+            <div class="prompt-box">
+                <h3>System Prompt for LLMs to Generate DotMatrix Icons</h3>
+                <p style="color: var(--secondary); margin-bottom: 15px; font-size: 13px;">
+                    Copy this prompt and use it with ChatGPT, Claude, or any other LLM to generate icon codes.
+                </p>
+                <div class="prompt-text" id="llm-prompt"></div>
+                <button class="btn btn-primary" style="margin-top: 15px;" onclick="copyPrompt()">Copy Prompt</button>
+            </div>
+            
+            <div class="usage-box" style="margin-top: 20px;">
+                <h3>Example Request</h3>
+                <code>Create a 16x16 "coffee cup" icon for DotMatrix</code>
+            </div>
+            
+            <div class="usage-box">
+                <h3>Expected LLM Response Format</h3>
+                <code id="llm-example"></code>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script type="module">
+        import { 
+            DotMatrix, 
+            encodeIcon, 
+            decodeIcon, 
+            createIconFromPattern,
+            pixelsToPattern,
+            imageToMatrix,
+            handlePaste,
+            ICONS
+        } from './DotMatrix.js';
+
+        // ============ STATE ============
+        let gridSize = 16;
+        let shapeType = 1;
+        let currentTool = 'draw';
+        let pixels = new Array(16 * 16).fill(0);
+        let isDrawing = false;
+        let convertGridSize = 16;
+        let convertInvert = false;
+        let uploadedImage = null;
+
+        // ============ CANVAS SETUP ============
+        const canvas = document.getElementById('pixel-canvas');
+        const ctx = canvas.getContext('2d');
+        const CANVAS_SIZE = 256;
+
+        function resizeCanvas() {
+            const cellSize = CANVAS_SIZE / gridSize;
+            canvas.width = CANVAS_SIZE;
+            canvas.height = CANVAS_SIZE;
+            drawGrid();
+        }
+
+        function drawGrid() {
+            const cellSize = CANVAS_SIZE / gridSize;
+            ctx.fillStyle = '#111';
+            ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+            
+            // Draw pixels
+            const color = document.getElementById('preview-color').value;
+            ctx.fillStyle = color;
+            
+            for (let i = 0; i < pixels.length; i++) {
+                if (pixels[i]) {
+                    const x = (i % gridSize) * cellSize;
+                    const y = Math.floor(i / gridSize) * cellSize;
+                    ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+                }
+            }
+            
+            // Draw grid lines
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= gridSize; i++) {
+                const pos = i * cellSize;
+                ctx.beginPath();
+                ctx.moveTo(pos, 0);
+                ctx.lineTo(pos, CANVAS_SIZE);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0, pos);
+                ctx.lineTo(CANVAS_SIZE, pos);
+                ctx.stroke();
+            }
+            
+            updateOutput();
+        }
+
+        function getPixelIndex(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const cellSize = CANVAS_SIZE / gridSize;
+            const gridX = Math.floor(x / cellSize);
+            const gridY = Math.floor(y / cellSize);
+            if (gridX >= 0 && gridX < gridSize && gridY >= 0 && gridY < gridSize) {
+                return gridY * gridSize + gridX;
+            }
+            return -1;
+        }
+
+        function handleCanvasInput(e) {
+            const idx = getPixelIndex(e);
+            if (idx >= 0) {
+                pixels[idx] = currentTool === 'draw' ? 1 : 0;
+                drawGrid();
+            }
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            handleCanvasInput(e);
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDrawing) handleCanvasInput(e);
+        });
+
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+        // ============ CONTROLS ============
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            pixels.fill(0);
+            drawGrid();
+        });
+
+        document.getElementById('btn-invert').addEventListener('click', () => {
+            pixels = pixels.map(p => p ? 0 : 1);
+            drawGrid();
+        });
+
+        document.getElementById('btn-fill').addEventListener('click', () => {
+            pixels.fill(1);
+            drawGrid();
+        });
+
+        document.getElementById('preview-color').addEventListener('input', () => {
+            drawGrid();
+            updatePreviews();
+        });
+
+        // Grid size buttons
+        document.querySelectorAll('[data-grid]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-grid]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                gridSize = parseInt(btn.dataset.grid);
+                pixels = new Array(gridSize * gridSize).fill(0);
+                resizeCanvas();
+            });
+        });
+
+        // Shape buttons
+        document.querySelectorAll('[data-shape]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-shape]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                shapeType = parseInt(btn.dataset.shape);
+                updateOutput();
+            });
+        });
+
+        // Tool buttons
+        document.querySelectorAll('[data-tool]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-tool]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTool = btn.dataset.tool;
+            });
+        });
+
+        // ============ OUTPUT ============
+        function updateOutput() {
+            const code = encodeIcon(pixels, shapeType, gridSize);
+            document.getElementById('output-code').value = code;
+            
+            const color = document.getElementById('preview-color').value;
+            document.getElementById('usage-code').textContent = 
+                `<dot-matrix d="${code}" color="${color}" size="24px"></dot-matrix>`;
+            
+            updatePreviews();
+        }
+
+        function updatePreviews() {
+            const code = encodeIcon(pixels, shapeType, gridSize);
+            const color = document.getElementById('preview-color').value;
+            
+            ['16', '24', '32', '48', '64'].forEach(size => {
+                const el = document.getElementById(`preview-${size}`);
+                el.setAttribute('d', code);
+                el.setAttribute('color', color);
+            });
+        }
+
+        // Load code from input and update canvas
+        function loadCodeToCanvas(code) {
+            try {
+                const result = decodeIcon(code);
+                if (result && result.pixels) {
+                    // Update grid size if different
+                    if (result.gridSize !== gridSize) {
+                        gridSize = result.gridSize;
+                        pixels = new Array(gridSize * gridSize).fill(0);
+                        resizeCanvas();
+                        document.querySelectorAll('[data-grid]').forEach(btn => {
+                            btn.classList.toggle('active', parseInt(btn.dataset.grid) === gridSize);
+                        });
+                    }
+                    
+                    // Update shape
+                    shapeType = result.shape;
+                    document.querySelectorAll('[data-shape]').forEach(btn => {
+                        btn.classList.toggle('active', parseInt(btn.dataset.shape) === shapeType);
+                    });
+                    
+                    // Copy pixels
+                    pixels = result.pixels.slice();
+                    drawGrid();
+                    updatePreviews();
+                }
+            } catch (e) {
+                // Invalid code, ignore
+            }
+        }
+
+        // Input change handler
+        document.getElementById('output-code').addEventListener('input', function() {
+            loadCodeToCanvas(this.value.trim());
+        });
+
+        // Select all on focus
+        document.getElementById('output-code').addEventListener('focus', function() {
+            this.select();
+        });
+
+        // ============ TABS ============
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+            });
+        });
+
+        // ============ IMAGE CONVERTER ============
+        const uploadZone = document.getElementById('upload-zone');
+        const fileInput = document.getElementById('file-input');
+        const imagePreview = document.getElementById('image-preview');
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+        
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+        
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+        
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleImageUpload(file);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                handleImageUpload(e.target.files[0]);
+            }
+        });
+
+        // Ctrl+V paste handler
+        document.addEventListener('paste', async (e) => {
+            const result = await handlePaste(e, {
+                gridSize: convertGridSize,
+                threshold: parseInt(document.getElementById('threshold-slider').value),
+                invert: convertInvert
+            });
+            
+            if (result) {
+                showConvertResult(result);
+                showToast('Image converted from clipboard!');
+            }
+        });
+
+        function handleImageUpload(file) {
+            uploadedImage = file;
+            const url = URL.createObjectURL(file);
+            imagePreview.src = url;
+            imagePreview.style.display = 'block';
+            document.getElementById('btn-convert').disabled = false;
+        }
+
+        // Convert grid size buttons
+        document.querySelectorAll('[data-convert-grid]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-convert-grid]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                convertGridSize = parseInt(btn.dataset.convertGrid);
+            });
+        });
+
+        // Threshold slider
+        document.getElementById('threshold-slider').addEventListener('input', (e) => {
+            document.getElementById('threshold-value').textContent = e.target.value;
+        });
+
+        // Invert button
+        document.getElementById('btn-invert-convert').addEventListener('click', function() {
+            convertInvert = !convertInvert;
+            this.classList.toggle('active', convertInvert);
+        });
+
+        // Convert button
+        document.getElementById('btn-convert').addEventListener('click', async () => {
+            if (!uploadedImage) return;
+            
+            try {
+                const result = await imageToMatrix(uploadedImage, {
+                    gridSize: convertGridSize,
+                    threshold: parseInt(document.getElementById('threshold-slider').value),
+                    invert: convertInvert
+                });
+                
+                showConvertResult(result);
+            } catch (err) {
+                console.error('Conversion error:', err);
+                showToast('Conversion failed!');
+            }
+        });
+
+        function showConvertResult(result) {
+            document.getElementById('convert-output').style.display = 'block';
+            document.getElementById('convert-code').textContent = result.code;
+            document.getElementById('convert-pattern').textContent = result.pattern;
+            
+            const preview = document.getElementById('convert-preview');
+            preview.setAttribute('d', result.code);
+        }
+
+        document.getElementById('convert-code').addEventListener('click', function() {
+            copyToClipboard(this.textContent);
+        });
+
+        // ============ GALLERY ============
+        function initGallery() {
+            const gallery = document.getElementById('icons-gallery');
+            
+            Object.entries(ICONS).forEach(([name, code]) => {
+                const card = document.createElement('div');
+                card.className = 'icon-card';
+                card.innerHTML = `
+                    <dot-matrix d="${code}" color="#e0e0e0" size="48px"></dot-matrix>
+                    <span class="label">${name}</span>
+                `;
+                card.addEventListener('click', () => {
+                    copyToClipboard(code);
+                });
+                gallery.appendChild(card);
+            });
+        }
+
+        // ============ LLM PROMPT ============
+        const LLM_PROMPT = `You are a DotMatrix icon generator. DotMatrix is a web component system that renders pixel art icons from encoded data.
+
+PROTOCOL:
+- Icons use a simple string pattern format
+- '#' = filled pixel, '.' = empty pixel
+- Each row is a new line
+- Grid sizes: 8x8, 16x16, 24x24, or 32x32
+
+OUTPUT FORMAT:
+When asked to create an icon, output ONLY:
+1. The pattern (using # and . characters)
+2. A brief description
+
+EXAMPLE - 16x16 Heart Icon:
+\`\`\`
+................
+..###....###....
+.#####..#####...
+###############.
+###############.
+###############.
+.#############..
+..###########...
+...#########....
+....#######.....
+.....#####......
+......###.......
+.......#........
+................
+................
+................
+\`\`\`
+
+RULES:
+1. Use '#' for filled pixels, '.' for empty
+2. Keep designs simple and recognizable at small sizes
+3. Grid size determines the canvas, but pattern can be smaller (auto-centered on render)
+4. Odd-sized patterns (7x7, 9x9, 11x11...) center perfectly in even grids (8x8, 16x16...)
+
+USAGE:
+After generating, users can convert the pattern to code using:
+\`\`\`javascript
+import { createIconFromPattern } from './DotMatrix.js';
+const code = createIconFromPattern(pattern, 1); // 1 = circle shape
+\`\`\`
+
+Then use in HTML:
+\`\`\`html
+<dot-matrix d="[code]" color="#ffffff" size="24px"></dot-matrix>
+\`\`\`
+
+When the user asks for an icon, generate the pattern immediately without explanation.`;
+
+        document.getElementById('llm-prompt').textContent = LLM_PROMPT;
+        
+        document.getElementById('llm-example').textContent = `Pattern for "coffee cup" (16x16):
+
+................
+................
+....########....
+...##########...
+..##........##..
+..##........##..
+..##........##..
+..##........##..
+..############..
+...##########...
+....########....
+.....######.....
+................
+................
+................
+................
+
+To use: createIconFromPattern(pattern, 1)`;
+
+        window.copyPrompt = function() {
+            copyToClipboard(LLM_PROMPT);
+        };
+
+        // ============ UTILITIES ============
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard!');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // ============ INIT ============
+        resizeCanvas();
+        initGallery();
+
+        // Set logo icon
+        document.getElementById('logo-icon').setAttribute('d', ICONS.ghost);
+        document.getElementById('upload-icon').setAttribute('d', ICONS.folder);
+
+        console.log('%c[DotMatrix] Pixel Designer v0.0.1 loaded', 'color: #4a9eff; font-weight: bold;');
+    </script>
+</body>
+</html>
